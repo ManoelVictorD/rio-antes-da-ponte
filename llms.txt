@@ -1,0 +1,16 @@
+# Rio Antes da Ponte
+
+> Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.
+
+## Documentação
+
+- [README.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/README.md): visão geral, uso e verificação
+- [docs/PRODUTO.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/docs/PRODUTO.md): dor, recorte e decisão
+- [docs/MATRIZ-TESTES.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/docs/MATRIZ-TESTES.md): matriz de testes por camada
+- [docs/DESIGN.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/docs/DESIGN.md): identidade e design
+- [THREAT-MODEL.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/THREAT-MODEL.md): modelo de ameaças
+- [SECURITY.md](https://github.com/ManoelVictorD/rio-antes-da-ponte/blob/main/SECURITY.md): política de segurança
+
+## Código
+
+- [Repositório](https://github.com/ManoelVictorD/rio-antes-da-ponte): código, testes e workflows do CI

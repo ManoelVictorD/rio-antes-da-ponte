@@ -1,0 +1,29 @@
+{
+  "nome": "rio-antes-da-ponte",
+  "tipo_interface": "Jogos",
+  "secoes": [
+    "rio-topo",
+    "canvas-jogo",
+    "formulario",
+    "resultado",
+    "fontes"
+  ],
+  "header_nav": "marca-esquerda",
+  "cards": {
+    "geometria": "cena-jogo",
+    "raio": "16px",
+    "sombra": "profunda",
+    "colunas": 2
+  },
+  "tipografia": {
+    "display": "'Liberation Sans', Arial, sans-serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "canvas-turnos",
+  "rolagem": "pagina-unica"
+}

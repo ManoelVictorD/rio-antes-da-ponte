@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 1`] = `
+[
+  "Chuva do cenário",
+  "Tempo de travessia",
+  "Antecedencia para sair",
+  "Ponte fecha no turno",
+  "Nível no turno 4",
+]
+`;
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 2`] = `
+[
+  "grave",
+  "grave",
+  "ok",
+]
+`;

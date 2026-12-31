@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rio Antes da Ponte - Jogo de decisão: sair antes de a ponte fechar</title>
+<meta name="description" content="Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.">
+<meta name="theme-color" content="#0d2b33">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Rio Antes da Ponte">
+<meta property="og:description" content="Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rio Antes da Ponte", "url": "https://manoelvictord.github.io/rio-antes-da-ponte/", "description": "Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-jogo">
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="Rio Antes da Ponte: Jogo de decisão: sair antes de a ponte fechar">
+      <p class="marca-nome" aria-hidden="true">Rio Antes da Ponte</p>
+      <p class="marca-tipo" aria-hidden="true">Jogos · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">INMET, informativo semanal 52 · 100 a 200 mm no Sul na virada</p>
+      <h1>Jogo de decisão: sair antes de a ponte fechar</h1>
+      <p class="sub">Chuva de <strong>100 a 200 mm</strong>, com pontos perto de <strong>250 mm</strong> no norte e noroeste gaúcho, é projetada para o Sul entre 28/12/2026 e 04/01/2027. Família em área de rio decide sair tarde demais. Neste jogo, cada turno é uma hora de chuva: monte a mochila, avise o vizinho e saia a tempo.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-chuvaMm">Acumulado de chuva do cenário em mm</label><select id="campo-chuvaMm" name="chuvaMm"><option value="60">60 mm, faixa menor do Sul</option><option value="100">100 mm</option><option value="150">150 mm</option><option value="200">200 mm</option><option value="250">250 mm, ponto extremo do noroeste gaúcho</option></select></div>
+        <div class="campo"><label for="campo-moradores">Pessoas que vão sair</label><input id="campo-moradores" name="moradores" type="number" step="any" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-distanciaKm">Distância até o ponto seguro em km</label><input id="campo-distanciaKm" name="distanciaKm" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-margem">A casa fica em</label><select id="campo-margem" name="margem"><option value="baixa">Margem baixa, perto do rio</option><option value="media">Margem média</option><option value="alta">Parte alta do bairro</option></select></div>
+        <div class="campo campo-check"><label for="campo-temCarro"><input id="campo-temCarro" name="temCarro" type="checkbox"> A família sai de carro</label></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>inmet</strong>: INMET, Informativo Meteorológico Semanal 52/2026, de 28/12/2026: acumulados de 100 a 200 mm em áreas do Rio Grande do Sul e de Santa Catarina entre 28/12/2026 e 04/01/2027, com pontos perto de 250 mm no norte e noroeste gaúcho (fonte de 28/12/2026).</li>
+        <li><strong>saida</strong>: Orientação de Defesa Civil para área de rio: decidir cedo, com rota seca e ponto seguro combinados, e nunca atravessar rua ou ponte com água corrente (fonte de 28/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Rio Antes da Ponte · código aberto em <a href="https://github.com/ManoelVictorD/rio-antes-da-ponte">github.com/ManoelVictorD/rio-antes-da-ponte</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
