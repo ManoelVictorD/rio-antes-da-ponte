@@ -11,7 +11,7 @@ Jogo educativo de decisão para família em área de rio: turnos de chuva, níve
 ## Fatos deste documento
 
 - Campos de entrada: chuvaMm, moradores, distanciaKm, margem, temCarro.
-- Fontes com data: inmet (2026-12-28); saida (2026-12-28).
+- Fontes com data: inmet (2026-12-28); saída (2026-12-28).
 - Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
 - Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
 - Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.

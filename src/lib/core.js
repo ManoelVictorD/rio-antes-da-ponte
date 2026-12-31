@@ -112,16 +112,16 @@ export function avaliar(e, hoje) {
   const r = resultadoBase(cenario === 'grave' ? 'grave' : cenario === 'alto' ? 'atencao' : 'ok',
     `Cenário ${cenario}, sair com ${antecedencia} min de antecedência`,
     cenario === 'grave' || cenario === 'alto' ? 'SAIR ANTES DA PONTE FECHAR' : 'PLANO DE SAIDA PRONTO',
-    `Jogo de decisão com a chuva projetada para o Sul na virada: ${e.chuvaMm} mm acumulados no cenário escolhido, ${e.moradores} pessoa(s), ${numero(e.distanciaKm, 1)} km até o ponto seguro ${e.temCarro ? 'de carro' : 'a pe'}. A travessia leva cerca de ${travessia} minutos; somando margem ${e.margem} e o tempo de reunir todo mundo, a saida precisa começar ${antecedencia} minutos antes do limite. Jogue os turnos abaixo e tente sair com a mochila pronta e o vizinho avisado.`);
+    `Jogo de decisão com a chuva projetada para o Sul na virada: ${e.chuvaMm} mm acumulados no cenário escolhido, ${e.moradores} pessoa(s), ${numero(e.distanciaKm, 1)} km até o ponto seguro ${e.temCarro ? 'de carro' : 'a pe'}. A travessia leva cerca de ${travessia} minutos; somando margem ${e.margem} e o tempo de reunir todo mundo, a saída precisa começar ${antecedencia} minutos antes do limite. Jogue os turnos abaixo e tente sair com a mochila pronta e o vizinho avisado.`);
   r.metricas = [
-    { rotulo: 'Chuva do cenário', valor: `${e.chuvaMm} mm`, contexto: 'acumulado projetado no periodo' },
-    { rotulo: 'Tempo de travessia', valor: `${travessia} min`, contexto: e.temCarro ? 'de carro, via seca' : 'a pe, ritmo de familia' },
-    { rotulo: 'Antecedencia para sair', valor: `${antecedencia} min`, contexto: `margem ${e.margem} incluida` },
+    { rotulo: 'Chuva do cenário', valor: `${e.chuvaMm} mm`, contexto: 'acumulado projetado no período' },
+    { rotulo: 'Tempo de travessia', valor: `${travessia} min`, contexto: e.temCarro ? 'de carro, via seca' : 'a pe, ritmo de família' },
+    { rotulo: 'Antecedência para sair', valor: `${antecedencia} min`, contexto: `margem ${e.margem} incluida` },
     { rotulo: 'Ponte fecha no turno', valor: `${limitePonte(e.chuvaMm)}`, contexto: 'no jogo, cada turno e uma hora de chuva' },
     { rotulo: 'Nível no turno 4', valor: `${numero(nivelRio(e.chuvaMm, 4), 2)} m`, contexto: 'modelo do jogo, não medição de rio real' },
   ];
   r.sinais.push(sinal(cenario === 'grave' ? 'grave' : 'atencao', 'Chuva projetada para a virada',
-    'O INMET projetou de 100 a 200 mm em areas do Rio Grande do Sul e de Santa Catarina entre 28/12/2026 e 04/01/2027, com pontos perto de 250 mm no norte e noroeste gaucho. E acumulado do periodo, não chuva de uma noite so.', 'inmet'));
+    'O INMET projetou de 100 a 200 mm em areas do Rio Grande do Sul e de Santa Catarina entre 28/12/2026 e 04/01/2027, com pontos perto de 250 mm no norte e noroeste gaucho. E acumulado do período, não chuva de uma noite so.', 'inmet'));
   r.sinais.push(sinal(e.margem === 'baixa' ? 'grave' : 'atencao', `Casa em margem ${e.margem}`,
     e.margem === 'baixa' ? 'Margem baixa enche primeiro. O plano precisa de gatilho proprio: nivel na regua, aviso da defesa civil ou chuva forte por duas horas seguidas.' : 'Margem mais alta da mais tempo, mas a ponte e a estrada fecham antes de a água chegar na porta.', 'saida'));
   r.sinais.push(sinal('ok', 'Decidir antes e o jogo inteiro', 'Quem decide com a rua seca escolhe rota, horário e o que levar. Quem decide com água no tornozelo so escolhe o que perder.', 'saida'));
