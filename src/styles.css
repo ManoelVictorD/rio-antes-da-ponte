@@ -85,3 +85,24 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* Cores forcadas: o jogo nao pode depender do azul do rio para dizer
+   perigo. Nivel grave ganha borda dupla, atencao ganha tracejado e o
+   botao de sair ganha contorno Highlight mesmo sem a paleta. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .topo, .marca, .painel, .painel-bi, .veredito-cartao, .metrica, .sinal, .estado-vazio, .salvo, .dashboard { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  .kicker, .veredito-kicker, .metrica-valor, .barra-valor { color: CanvasText; }
+  .nav a, .botao-secundario, .aba, .ordenar { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .botao-principal { background: ButtonFace; color: ButtonText; border: 3px solid Highlight; }
+  .aba[aria-selected="true"] { outline: 3px solid Highlight; }
+  .barra-trilha { border: 1px solid CanvasText; background: Canvas; }
+  .barra-preenchimento { background: Highlight; }
+  .sinal-atencao { border-left: var(--raio) dashed CanvasText; }
+  .sinal-grave { border-left: calc(var(--raio) * 2) double CanvasText; }
+  .erro { color: CanvasText; text-decoration: underline; }
+  input, select, textarea { background: Field; color: FieldText; border-color: CanvasText; }
+  .toast { background: Canvas; color: CanvasText; border: 2px solid Highlight; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

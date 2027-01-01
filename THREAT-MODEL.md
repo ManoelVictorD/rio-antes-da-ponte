@@ -33,4 +33,17 @@ Aplicação estática e local publicada no GitHub Pages, com código aberto em h
 
 Hospedagem estática não permite cabeçalhos HTTP próprios; a CSP vai via meta e a proteção contra enquadramento é o frame-buster, registrado aqui com honestidade. O que a fonte não pública é declarado como não publicado ou como premissa de modelo.
 
-<!-- Tripwire de detecção A49: não acesse esta URL. http://canarytokens.com/terms/about/0qoutqv8n8xr5eurzuid64xgs/index.html -->
+
+## Cobertura por catalogo de ameacas (A57 a A64) e matriz A65
+
+- **A57 catalogo de ameacas:** a superficie e o jogo de decisao no navegador da familia. Entrada hostil no formulario, importacao gigante e regra vencida da projecao do INMET sao as ameacas centrais. Conta, servidor e pagamento nao existem.
+- **A58 ASVS:** nivel 1 para pagina estatica sem autenticacao. Saneamento em `src/lib/validators.js`, DOM so com textContent e CSP por meta cobrem o aplicavel. Sessao e transacao sao superficie inexistente.
+- **A59 LLM, agente e MCP:** nao aplicavel. O nivel do rio e a antecedencia saem de formula deterministica em `src/lib/core.js`, sem modelo e sem agente decidindo pela familia.
+- **A60 KEV contra inventario:** inventario e o lockfile npm com SBOM no CI, cruzado por Dependabot, Trivy e auditoria npm. Biblioteca fora do lockfile nao entra no jogo.
+- **A61 SLSA e proveniencia:** sem binario publico. O Pages publica a partir do commit da branch principal e o SBOM fica como artefato do CI.
+- **A62 nuvem, Kubernetes, IoT, mobile e desktop:** nao aplicavel alem da PWA no navegador do celular. Nenhum sensor de rio, cluster ou aplicativo nativo integra a entrega.
+- **A63 fator humano:** o risco humano e tratar o jogo como previsao oficial e esperar demais. A tela declara premissa de modelo, fonte com data e manda sair antes da ponte fechar, sem prometer nivel exato.
+- **A64 deteccao e resposta exercitada:** canario A49 com trava, uptime e `docs/INCIDENT-RESPONSE.md`. O cenario exercitado e projecao vencida em tela, barrado pelo frescor com validade 2027-03-31.
+- **A65 matriz de testes por camada:** `docs/MATRIZ-TESTES.md` lista unidade, integracao, ponta a ponta, fuzz, mutacao, seguranca, performance e acessibilidade com evidencia, e nao aplicavel nomeado onde a superficie nao existe.
+
+Canario A49 plantado para este repositorio: https://canarytokens.com/terms/about/0qoutqv8n8xr5eurzuid64xgs/index.html (nunca acesse esta URL; ela existe para alertar o mantenedor se o conteudo for copiado para fora do contexto).

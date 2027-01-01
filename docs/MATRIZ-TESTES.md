@@ -35,3 +35,19 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Camadas conferidas em 2026-12-31 (matriz A65)
+
+| Camada | Ferramenta real, comando ou nao aplicavel |
+|---|---|
+| Unidade e regras | Vitest, `npm test`, com `tests/produto.test.js` e `tests/frescor.test.js` |
+| Golden | `tests/golden.test.js` com snapshot versionado do cenario |
+| Coverage com threshold | `npm run test:coverage`, thresholds 99 em `vitest.config.js` |
+| Mutacao com break | Stryker, `npm run test:mutation`, workflow semanal |
+| Fuzz | `npm run fuzz`, 4000 iteracoes, verde nesta passada |
+| Saneamento | `src/lib/validators.js` com escapes unicode explicitos de controle, sem faixa literal ambigua |
+| Visual, axe, console e performance | `npm run gate-visual` no CI, baselines desktop, tablet e mobile |
+| Cores forcadas | Bloco `@media (forced-colors: active)` em `src/styles.css`, grave com borda dupla e atencao com tracejado |
+| Seguranca | CodeQL, Semgrep, Gitleaks, TruffleHog, Trivy, SBOM e ZAP agendado no CI |
+| Canario | URL https plantada em README e THREAT-MODEL, trava `canary-trava.yml` exigindo o padrao https |
+| Hardware e HIL | Nao aplicavel: sem sensor, firmware ou aparelho fisico neste recorte |

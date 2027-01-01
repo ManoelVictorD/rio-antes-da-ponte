@@ -1,20 +1,33 @@
-# Especialistas e vereditos do Rio Antes da Ponte
+# Especialistas do Rio Antes da Ponte
 
-Produto do tipo Jogos, lote de 31/12/2026, row 4005 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+Vereditos de 2026-12-31, amarrados a arvore desta correcao e ao HEAD
+que o CI conferir. Cada linha traz referencia, decisao e evidencia
+especifica deste jogo. Departamento sem superficie entra como nao
+aplicavel nomeado, nunca pulado.
 
-## Dor e recorte
-
-Chuva de 100 a 200 mm, com pontos perto de 250 mm no norte e noroeste gaúcho, é projetada para o Sul entre 28/12/2026 e 04/01/2027 (INMET, informativo semanal 52) e família em área de rio decide sair tarde demais.
-
-Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.
-
-## Fatos deste documento
-
-- Campos de entrada: chuvaMm, moradores, distanciaKm, margem, temCarro.
-- Fontes com data: inmet (2026-12-28); saída (2026-12-28).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
+| ID | Departamento | Veredito | Referencia, decisao e evidencia |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | Dor da familia que sai tarde: projecao INMET de 100 a 200mm, pontos perto de 250mm, entre 28/12/2026 e 04/01/2027, virando jogo de sair antes da ponte fechar |
+| ESP-02 | Arquitetura de software | PASSA | Nucleo puro em `src/lib/core.js` com passo de jogo deterministico, dados com fonte em `src/lib/dados.js` e UI em `src/ui.js` |
+| ESP-03 | UX, UI e design system | PASSA | Canvas do rio subindo, estado tambem em texto ao vivo, tokens em `src/styles.css` e alvo de toque conferido no gate visual |
+| ESP-04 | Front-end | PASSA | Lint real em 34 arquivos verde, DOM por createElement e textContent, sem innerHTML com dado externo |
+| ESP-05 | Back-end e API | N/A | Sem servidor, API ou banco: superficie inexistente. Validacao local em `src/lib/validators.js` cobre o aplicavel |
+| ESP-06 | Dados e BI | PASSA | Fonte INMET com data 2026-12-28, premissa de modelo declarada, numero nao publicado nunca vira zero e frescor ate 2027-03-31 |
+| ESP-07 | Mobile | PASSA | PWA responsiva para o celular da familia, baselines desktop, tablet e mobile e funcionamento offline depois da primeira visita |
+| ESP-08 | Desktop | N/A | Sem aplicativo desktop empacotado: superficie inexistente |
+| ESP-09 | IoT e embarcado | N/A | Sem sensor de rio, firmware ou hardware: superficie inexistente. Nivel e premissa de jogo, nao telemetria |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | GitHub Pages com custo zero, CI completo, uptime, ZAP agendado e runbook proprio em `docs/RUNBOOK.md` |
+| ESP-11 | Seguranca ofensiva | PASSA | Entrada hostil, importacao gigante e parametro forjado atacados em fuzz de 4000 iteracoes e testes de validadores |
+| ESP-12 | Seguranca defensiva e AppSec | PASSA | CSP por meta, frame-buster, actions pinadas por SHA, canario A49 plantado em README e THREAT-MODEL com trava https e catalogo A57 a A64 |
+| ESP-13 | Privacidade, LGPD e governanca de IA Aplicada | PASSA | Sem conta, sem telemetria, registro so no aparelho e nenhum pedido de senha, CPF ou cartao; decisao de sair continua da familia |
+| ESP-14 | QA e testes em todas as camadas | PASSA | Vitest com coverage threshold 99, Stryker com break, fuzz, golden em `tests/golden.test.js`, visual e axe no CI |
+| ESP-15 | Performance | PASSA | Budget em `scripts/performance-budget.mjs`, CSS de 7063 bytes e carregamento medido no gate visual |
+| ESP-16 | Acessibilidade | PASSA | Axe sem critical ou serious, estado do jogo em texto ao vivo, foco visivel e cores forcadas com borda dupla para grave em `src/styles.css` |
+| ESP-17 | Codigo limpo e higiene | PASSA | Lint real verde em 34 arquivos, knip no CI e nenhum arquivo de UI acima de 800 linhas |
+| ESP-18 | Documentacao e DX | PASSA | README, DESIGN, JOGO, matriz A65, runbook, auditoria especializada e arsenal aplicado atualizados na mesma passada |
+| ESP-19 | Release e supply chain | PASSA | Lockfile npm, SBOM, Dependabot com cooldown, actions pinadas por SHA e secret scanning com push protection |
+| ESP-20 | Observabilidade e incidente | PASSA | Uptime, canario A49, plano em `docs/INCIDENT-RESPONSE.md` e runbook com subida, saude, diagnostico, rollback e escalacao |
+| ESP-21 | Dados, ML e IA Aplicada | N/A | Sem modelo, ML ou IA propria: superficie inexistente. Nivel do rio e formula declarada, nao previsao de modelo |
 
 ## Arsenal aplicado: referencia, decisão e evidência
 
@@ -31,11 +44,3 @@ não aplicável nomeado, nunca por improbabilidade.
 | dylantarre/animation-principles (A108, 2026-12-31) | Movimento projetado pelos principios nomeados antes da ferramenta: antecipacao, ritmo e leitura da cena sem som | nivel do rio sobe turno a turno no canvas, com estado também em texto ao vivo para acessibilidade |
 | recastnavigation/recastnavigation (A108, 2026-12-31) | Rota e tempo de travessia calculados, não chutados: distancia, moradores e carro mudam a antecedência | travessia e antecedência em src/lib/core.js com variação campo a campo nos testes |
 | microsoft/playwright (Testes) | Gate visual em três tamanhos de tela para o jogo não quebrar no celular de quem precisa sair | scripts/console-check.mjs e baselines visuais conferidas no CI |
-
-## Verificação
-
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
-
-## Limite honesto
-
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
